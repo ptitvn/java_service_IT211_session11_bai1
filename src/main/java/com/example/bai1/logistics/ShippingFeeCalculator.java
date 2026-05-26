@@ -1,0 +1,28 @@
+package com.example.bai1.logistics;
+
+public class ShippingFeeCalculator {
+
+    public double calculateFee(double weightKg, double distanceKm) {
+        if (weightKg <= 0 || distanceKm <= 0) {
+            throw new IllegalArgumentException("Weight and distance must be positive");
+        }
+
+        // Tính phí cân nặng
+        double weightFee = 50000;
+        if (weightKg > 1) {
+            weightFee += (Math.ceil(weightKg - 1) * 10000);
+        }
+
+        // Tính phí khoảng cách
+        double distanceFee = 0;
+        if (distanceKm < 10) {
+            distanceFee = 0;
+        } else if (distanceKm < 50) {
+            distanceFee = (distanceKm - 10) * 5000;
+        } else {
+            distanceFee = (40 * 5000) + (distanceKm - 50) * 4000;
+        }
+
+        return weightFee + distanceFee;
+    }
+}
